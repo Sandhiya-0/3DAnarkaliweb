@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Royal Couture Bag | ANARKALI ATELIER Haute Couture</title>
+  <meta name="description" content="Review your curated bespoke royal Anarkali commissions, custom measurements, and luxury checkout.">
+  <meta name="theme-color" content="#060b14">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 61,38 95,38 68,59 78,92 50,72 22,92 32,59 5,38 39,38' fill='%23cad7e6'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="catalog-page">
+  <!-- Master Header Wrapper: Section 1 (Offer) + Section 2 (Next line: Brand, Nav, Icons) -->
+  <header class="master-header-wrapper" id="masterHeader">
+    <!-- Section 1: Top Offer Announcement Bar (Rotating Live Ticker) -->
+    <div class="top-announcement-bar" id="topAnnouncementBar">
+      <div class="announcement-ticker-track">
+        <div class="announcement-item announcement-item-1">
+          <span>Grab Extra <strong>5% Off</strong> On Prepaid Orders</span>
+        </div>
+        <div class="announcement-item announcement-item-2">
+          <span>Buy 2+ and get <strong>Flat 20% Off</strong></span>
+        </div>
+        <div class="announcement-item announcement-item-3">
+          <strong>Complimentary Bespoke Fitting &amp; White-Glove Delivery</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Main Site Header in the Next Line (Reference Header Row 2) -->
+    <div class="site-header scrolled" id="siteHeader">
+      <div class="header-inner">
+        <!-- Brand Logo / Mandala Monogram on Left -->
+        <a href="index.html" class="brand-identity" id="brandLogo">
+          <span class="brand-mandala">
+            <svg viewBox="0 0 44 44" class="mandala-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="20" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.6"/>
+              <circle cx="22" cy="22" r="14" stroke="url(#goldGrad)" stroke-width="0.8"/>
+              <circle cx="22" cy="22" r="5" fill="url(#goldGrad)" opacity="0.8"/>
+              <g stroke="url(#goldGrad)" stroke-width="0.9" fill="url(#goldGrad)" fill-opacity="0.12">
+                <path d="M22 2 C26 12 26 12 22 17 C18 12 18 12 22 2Z"/>
+                <path d="M22 42 C26 32 26 32 22 27 C18 32 18 32 22 42Z"/>
+                <path d="M2 22 C12 26 12 26 17 22 C12 18 12 18 2 22Z"/>
+                <path d="M42 22 C32 26 32 26 27 22 C32 18 32 18 42 22Z"/>
+                <path d="M7.8 7.8 C16.3 12.1 16.3 12.1 18.5 18.5 C12.1 16.3 12.1 16.3 7.8 7.8Z"/>
+                <path d="M36.2 36.2 C27.7 31.9 27.7 31.9 25.5 25.5 C31.9 27.7 31.9 27.7 36.2 36.2Z"/>
+                <path d="M36.2 7.8 C31.9 16.3 31.9 16.3 25.5 18.5 C27.7 12.1 27.7 12.1 36.2 7.8Z"/>
+                <path d="M7.8 36.2 C12.1 27.7 12.1 27.7 18.5 25.5 C16.3 31.9 16.3 31.9 7.8 36.2Z"/>
+              </g>
+              <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#CAD7E6"/>
+                  <stop offset="0.5" stop-color="#7EC8FF"/>
+                  <stop offset="1" stop-color="#234C91"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <div class="brand-text-block">
+            <span class="brand-name">ANARKALI</span>
+            <span class="brand-sub">ATELIER • COUTURE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu in Center -->
+        <nav class="main-navigation">
+          <ul class="nav-links">
+            <li><a href="index.html#hero" class="nav-link">HOME</a></li>
+            <li><a href="collection.html" class="nav-link">COLLECTION</a></li>
+            <li><a href="index.html#craftsmanship" class="nav-link">CRAFTSMANSHIP</a></li>
+            <li><a href="index.html#flare-calculator" class="nav-link">FLARE STUDIO</a></li>
+            <li><a href="index.html#our-story" class="nav-link">OUR STORY</a></li>
+            <li><a href="index.html#contact" class="nav-link">CONTACT</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions: Search, Account, Cart on Top Right -->
+        <div class="header-actions">
+          <button class="header-icon-btn" id="openSearchBtn" aria-label="Search Royal Archive" title="Search Royal Archive (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <a href="account.html" class="header-icon-btn" id="openAccountBtn" aria-label="Customer Account" title="Royal Account">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <a href="cart.html" class="header-icon-btn header-cart-btn active" id="openCartBtn" aria-label="Couture Bag" title="Couture Bag">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge-count" id="headerCartCount">1</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Cart Section -->
+  <main class="cart-page-section">
+    <!-- Breadcrumb: Home > Bag -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <a href="collection.html">Archive</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span style="color: #7ec8ff;">Couture Bag</span>
+    </nav>
+
+    <!-- Main Title -->
+    <div class="account-heading-wrap">
+      <h1 class="account-main-title">Your Royal Bag</h1>
+      <p class="account-sub-lead">Handcrafted to your exact royal measurements & flare geometry</p>
+    </div>
+
+    <!-- 2-Column Cart Grid -->
+    <div class="cart-layout-grid">
+      <!-- Left Column: Items List -->
+      <div class="cart-items-container" id="cartItemsList">
+        <!-- Dynamic Items rendered by cart.js -->
+      </div>
+
+      <!-- Right Column: Order Summary Card -->
+      <aside class="cart-summary-card" id="cartSummaryCard">
+        <h2 class="summary-title">Bespoke Summary</h2>
+
+        <div class="summary-row">
+          <span class="summary-label">Archive Subtotal</span>
+          <span class="summary-val" id="summarySubtotal">₹0</span>
+        </div>
+
+        <div class="summary-row" id="discountRow" style="display: none;">
+          <span class="summary-label" style="color: #7ec8ff;">Curated Pair Discount (20% Off)</span>
+          <span class="summary-val" style="color: #7ec8ff;" id="summaryDiscount">-₹0</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="summary-label">White-Glove Insured Delivery</span>
+          <span class="summary-val free">COMPLIMENTARY</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="summary-label">Custom Tailoring Timeline</span>
+          <span class="summary-val">3–4 Weeks</span>
+        </div>
+
+        <div class="summary-row">
+          <span class="summary-label">Atelier Master Fitting Consultation</span>
+          <span class="summary-val free">INCLUDED</span>
+        </div>
+
+        <div class="summary-total-row">
+          <span class="total-label">Estimated Investment</span>
+          <span class="total-amount" id="summaryTotal">₹0</span>
+        </div>
+
+        <button class="cart-checkout-btn" id="proceedCheckoutBtn">
+          <span>PROCEED TO BESPOKE CHECKOUT</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div style="font-size: 0.72rem; color: #8fa5c0; text-align: center;">
+          Includes all luxury export taxes, custom lining, and hand-stitched archival garment bag.
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="cart-trust-badges">
+          <div class="trust-badge-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Certified Pure Mulberry Silks & Real Metal Zardozi</span>
+          </div>
+          <div class="trust-badge-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Complimentary Lifetime Archival Alterations</span>
+          </div>
+          <div class="trust-badge-item">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Personal Master Couturier Concierge Assigned Upon Checkout</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <span class="brand-name">ANARKALI</span>
+          <span class="brand-sub">ATELIER • COUTURE</span>
+        </div>
+        <p class="footer-motto">
+          Reviving timeless Mughal silhouette mastery through pure mulberry silks, unhurried hand-embroidery, and mathematical flare geometry.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Archive Silhouettes</h4>
+        <ul>
+          <li><a href="collection.html?category=Bridal">Bridal Peshwas</a></li>
+          <li><a href="collection.html?category=Peshwas">Royal Kalidars</a></li>
+          <li><a href="collection.html?category=Angrakha">Mughal Angrakhas</a></li>
+          <li><a href="collection.html?category=Velvet">Velvet Heritage</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Client Services</h4>
+        <ul>
+          <li><a href="account.html">Patron Portal</a></li>
+          <li><a href="cart.html">Royal Bag</a></li>
+          <li><a href="index.html#flare-calculator">Kalidar Calculator</a></li>
+          <li><a href="index.html#contact">Private Appointment</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter-col">
+        <h4 class="footer-col-title">The Royal Dispatch</h4>
+        <p class="newsletter-sub">Receive private invitations to runway unveilings and bespoke seasonal capsule releases.</p>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to The Royal Dispatch.');">
+          <input type="email" placeholder="Your royal email..." required>
+          <button type="submit" aria-label="Subscribe to Royal Dispatch">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p class="copyright-text">© 2026 ANARKALI ATELIER. All rights reserved. Handcrafted Haute Couture.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <span>•</span>
+        <a href="#">Terms of Bespoke Service</a>
+        <span>•</span>
+        <a href="#">Heritage Authenticity</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="search-overlay.js"></script>
+  <script type="module" src="cart-manager.js"></script>
+</body>
+</html>

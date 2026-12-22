@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE ANARKALI ARCHIVE — Royal Haute Couture Collection | Mughal Heritage 2026</title>
+  <meta name="description" content="Explore our complete collection of handcrafted royal Anarkali suits. From 24-kali flared peshwas to 36-kali bridal kalidars in emerald, amethyst, ivory, ruby, turquoise, and gold.">
+  <meta name="theme-color" content="#060b14">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 61,38 95,38 68,59 78,92 50,72 22,92 32,59 5,38 39,38' fill='%23cad7e6'/></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="collection.css">
+</head><body class="catalog-page">
+  <!-- Master Header Wrapper: Section 1 (Offer) + Section 2 (Next line: Brand, Nav, Icons) -->
+  <header class="master-header-wrapper" id="masterHeader">
+    <!-- Section 1: Top Offer Announcement Bar (Rotating Live Ticker) -->
+    <div class="top-announcement-bar" id="topAnnouncementBar">
+      <div class="announcement-ticker-track">
+        <div class="announcement-item announcement-item-1">
+          <span>Grab Extra <strong>5% Off</strong> On Prepaid Orders</span>
+        </div>
+        <div class="announcement-item announcement-item-2">
+          <span>Buy 2+ and get <strong>Flat 20% Off</strong></span>
+        </div>
+        <div class="announcement-item announcement-item-3">
+          <strong>Complimentary Bespoke Fitting &amp; White-Glove Delivery</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Main Site Header in the Next Line (Reference Header Row 2) -->
+    <div class="site-header scrolled" id="siteHeader">
+      <div class="header-inner">
+        <!-- Brand Logo / Mandala Monogram on Left -->
+        <a href="index.html" class="brand-identity" id="brandLogo">
+          <span class="brand-mandala">
+            <svg viewBox="0 0 44 44" class="mandala-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="20" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.6"/>
+              <circle cx="22" cy="22" r="14" stroke="url(#goldGrad)" stroke-width="0.8"/>
+              <circle cx="22" cy="22" r="5" fill="url(#goldGrad)" opacity="0.8"/>
+              <g stroke="url(#goldGrad)" stroke-width="0.9" fill="url(#goldGrad)" fill-opacity="0.12">
+                <path d="M22 2 C26 12 26 12 22 17 C18 12 18 12 22 2Z"/>
+                <path d="M22 42 C26 32 26 32 22 27 C18 32 18 32 22 42Z"/>
+                <path d="M2 22 C12 26 12 26 17 22 C12 18 12 18 2 22Z"/>
+                <path d="M42 22 C32 26 32 26 27 22 C32 18 32 18 42 22Z"/>
+              </g>
+              <defs>
+                <linearGradient id="goldGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#CAD7E6"/>
+                  <stop offset="0.5" stop-color="#7EC8FF"/>
+                  <stop offset="1" stop-color="#234C91"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <div class="brand-text-block">
+            <span class="brand-name">ANARKALI</span>
+            <span class="brand-sub">ATELIER • COUTURE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu in Center -->
+        <nav class="main-navigation">
+          <ul class="nav-links">
+            <li><a href="index.html#hero" class="nav-link">3D RUNWAY</a></li>
+            <li><a href="collection.html" class="nav-link active">COLLECTION</a></li>
+            <li><a href="index.html#craftsmanship" class="nav-link">CRAFTSMANSHIP</a></li>
+            <li><a href="index.html#flare-calculator" class="nav-link">FLARE STUDIO</a></li>
+            <li><a href="index.html#contact" class="nav-link">ATELIER CONTACT</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions: Search, Account, Cart + 3D Runway Pill on Top Right -->
+        <div class="header-actions">
+          <button class="header-icon-btn" id="openSearchBtn" aria-label="Search Royal Archive" title="Search Royal Archive (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <a href="account.html" class="header-icon-btn" id="openAccountBtn" aria-label="Customer Account" title="Royal Account">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <a href="cart.html" class="header-icon-btn header-cart-btn" id="openCartBtn" aria-label="Couture Bag" title="Couture Bag">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge-count" id="headerCartCount">1</span>
+          </a>
+          <a href="index.html" class="atelier-btn-ghost-pill" style="padding: 0.5rem 1rem; font-size: 0.68rem;">
+            <span>← 3D RUNWAY</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ambient Background Lighting -->
+  <div class="catalog-ambient-bg" aria-hidden="true"></div>
+
+  <!-- Hero Header Banner -->
+  <section class="catalog-hero-banner">
+    <div class="catalog-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>The Royal Anarkali Archive</span>
+    </div>
+    <h1 class="catalog-hero-title">Haute Couture Collection</h1>
+    <p class="catalog-hero-subtitle">
+      Explore our curated archive of royal Mughal & Rajput Anarkalis. Every silhouette features tailored kalidar flutes, authentic zardozi needlework, and heritage silk textures.
+    </p>
+  </section>
+
+  <!-- Mobile Filter Button (for responsive screens) -->
+  <div style="padding: 0 1.5rem; max-width: 1520px; margin: 0 auto;">
+    <button class="mobile-filter-bar-btn" id="mobileFilterBtn">
+      <span>☰ FILTER & SORT COLLECTION</span>
+    </button>
+  </div>
+
+  <!-- Main Catalog Layout: Sidebar Filters + Products Grid -->
+  <main class="catalog-layout-container">
+    <!-- LEFT SIDEBAR FILTERS (Matches Reference Layout) -->
+    <aside class="catalog-filters-sidebar" id="filtersSidebar">
+      <!-- Filter Heading & Clear All -->
+      <div class="filters-header">
+        <div class="filters-title-wrap">
+          <h2 class="filters-main-heading">Filters</h2>
+          <span class="filters-badge-count" id="activeFilterCountBadge">24</span>
+        </div>
+        <button class="clear-filters-btn" id="clearFiltersBtn">Clear All</button>
+      </div>
+
+      <!-- Filter Group 1: Availability -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Availability</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <label class="filter-checkbox-label">
+            <input type="checkbox" id="filterInStock" checked>
+            <span>In stock</span>
+            <span class="item-count-tag">(24)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" id="filterOutOfStock">
+            <span>Made to Order / Archive</span>
+            <span class="item-count-tag">(0)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filter Group 2: Price Slider (Matches Reference) -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Price (INR)</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <div class="price-slider-wrap">
+            <div class="price-range-inputs-dual">
+              <div class="price-slider-track" id="priceSliderTrack"></div>
+              <input type="range" class="range-input-native" id="priceRangeSlider" min="200000" max="500000" value="500000" step="10000">
+            </div>
+
+            <div class="price-boxes-row">
+              <div class="price-input-box">
+                <span class="price-symbol">₹</span>
+                <input type="text" class="price-number-input" id="minPriceInput" value="2,00,000" readonly>
+              </div>
+              <span class="price-to-txt">to</span>
+              <div class="price-input-box">
+                <span class="price-symbol">₹</span>
+                <input type="text" class="price-number-input" id="maxPriceInput" value="5,00,000" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Group 3: Size (Matches Reference) -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Size</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="XS">
+            <span>XS (32)</span>
+            <span class="item-count-tag">(6)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="S">
+            <span>S (34)</span>
+            <span class="item-count-tag">(11)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="M">
+            <span>M (36)</span>
+            <span class="item-count-tag">(12)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="L">
+            <span>L (38)</span>
+            <span class="item-count-tag">(10)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="XL">
+            <span>XL (40)</span>
+            <span class="item-count-tag">(5)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="size-checkbox" value="Bespoke">
+            <span>Bespoke Custom Fitting</span>
+            <span class="item-count-tag">(12)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filter Group 4: Color Palette -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Royal Color Palette</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <div class="color-swatches-grid">
+            <span class="filter-color-dot dot-purple" data-color="purple" title="Royal Amethyst & Violet"></span>
+            <span class="filter-color-dot dot-turquoise" data-color="turquoise" title="Seafoam Turquoise"></span>
+            <span class="filter-color-dot dot-emerald" data-color="emerald" title="Emerald & Sage Green"></span>
+            <span class="filter-color-dot dot-ruby" data-color="ruby" title="Crimson Ruby & Scarlet"></span>
+            <span class="filter-color-dot dot-ivory" data-color="ivory" title="Ivory Pearl & Platinum"></span>
+            <span class="filter-color-dot dot-mustard" data-color="mustard" title="Mustard Gold & Blush"></span>
+            <span class="filter-color-dot dot-rust" data-color="rust" title="Amber Rust & Copper"></span>
+            <span class="filter-color-dot dot-plum" data-color="plum" title="Midnight Plum"></span>
+            <span class="filter-color-dot dot-pink" data-color="pink" title="Powder Rose & Lavender"></span>
+            <span class="filter-color-dot dot-teal" data-color="teal" title="Peacock Teal & Ocean"></span>
+            <span class="filter-color-dot dot-black" data-color="black" title="Obsidian Black"></span>
+            <span class="filter-color-dot dot-wine" data-color="wine" title="Royal Wine & Garnet"></span>
+            <span class="filter-color-dot dot-sapphire" data-color="sapphire" title="Royal Sapphire Silk"></span>
+            <span class="filter-color-dot dot-champagne" data-color="champagne" title="Champagne Gold Tissue"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Group 5: Silhouette & Kalis -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Silhouette & Flare (Kalis)</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="silhouette-checkbox" value="24">
+            <span>24 Fluted Kalis (18m)</span>
+            <span class="item-count-tag">(8)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="silhouette-checkbox" value="28-32">
+            <span>28–32 Grand Kalis</span>
+            <span class="item-count-tag">(3)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="silhouette-checkbox" value="36">
+            <span>36 Maharani Kalis (26m)</span>
+            <span class="item-count-tag">(1)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="silhouette-checkbox" value="angrakha">
+            <span>Angrakha Crossover</span>
+            <span class="item-count-tag">(1)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="silhouette-checkbox" value="peshwas">
+            <span>Fluted Peshwas Gown</span>
+            <span class="item-count-tag">(1)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Filter Group 6: Craftsmanship Technique -->
+      <div class="filter-accordion-group">
+        <button class="filter-group-header" type="button">
+          <span>Embroidery Craft</span>
+          <span class="filter-chevron">▼</span>
+        </button>
+        <div class="filter-group-content">
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="craft-checkbox" value="Zardozi">
+            <span>Zardozi & Dabka</span>
+            <span class="item-count-tag">(8)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="craft-checkbox" value="Gota Patti">
+            <span>Gota Patti & Marodi</span>
+            <span class="item-count-tag">(2)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="craft-checkbox" value="Chikankari">
+            <span>Chikankari & Mukaish</span>
+            <span class="item-count-tag">(1)</span>
+          </label>
+          <label class="filter-checkbox-label">
+            <input type="checkbox" class="craft-checkbox" value="Mirror Work">
+            <span>Palace Mirror Work</span>
+            <span class="item-count-tag">(1)</span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PRODUCTS COLUMN -->
+    <section class="catalog-content-col">
+      <!-- Top Bar Toolbar (Matches Reference Screenshot Controls) -->
+      <div class="catalog-top-toolbar">
+        <div class="toolbar-left-group">
+          <!-- Sort Dropdown -->
+          <div class="sort-select-wrap">
+            <span class="sort-label">Sort:</span>
+            <select class="sort-dropdown" id="sortDropdown" aria-label="Sort Collection">
+              <option value="featured">Featured Collection</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="flare">Flare Volume (Highest)</option>
+              <option value="title">Alphabetical (A–Z)</option>
+            </select>
+          </div>
+
+          <span class="results-count-text" id="resultsCountText">Showing 1–8 of 24 Royal Couture Ensembles</span>
+        </div>
+
+        <!-- Grid View Mode Switchers (2, 3, 4 Columns like Screenshot) -->
+        <div class="grid-view-switcher" role="group" aria-label="Grid Column Switcher">
+          <button class="grid-view-btn" data-cols="2" title="2 Columns View" aria-label="2 Columns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="18" rx="1"/>
+              <rect x="14" y="3" width="7" height="18" rx="1"/>
+            </svg>
+          </button>
+          <button class="grid-view-btn" data-cols="3" title="3 Columns View" aria-label="3 Columns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="4.5" height="18" rx="1"/>
+              <rect x="9.75" y="3" width="4.5" height="18" rx="1"/>
+              <rect x="16.5" y="3" width="4.5" height="18" rx="1"/>
+            </svg>
+          </button>
+          <button class="grid-view-btn active" data-cols="4" title="4 Columns View (Default)" aria-label="4 Columns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="3.5" height="18" rx="0.8"/>
+              <rect x="7.5" y="3" width="3.5" height="18" rx="0.8"/>
+              <rect x="13" y="3" width="3.5" height="18" rx="0.8"/>
+              <rect x="18.5" y="3" width="3.5" height="18" rx="0.8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Filter Pills Strip -->
+      <div class="active-filter-tags-strip" id="activeTagsStrip"></div>
+
+      <!-- Main Product Grid (Loaded via collection.js) -->
+      <div class="catalog-products-grid cols-4" id="productsGrid" aria-live="polite">
+        <!-- Dynamically injected product cards -->
+      </div>
+
+      <!-- Bottom Pagination (Matches Reference Screenshot) -->
+      <div class="catalog-pagination-wrap" id="catalogPagination">
+        <button class="page-btn active" data-page="1" aria-current="page">1</button>
+        <button class="page-btn" data-page="2">2</button>
+        <button class="page-btn" data-page="3">3</button>
+        <button class="page-btn" data-page="2" aria-label="Next Page">›</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="quickview-modal-overlay" id="quickviewModal" role="dialog" aria-hidden="true">
+    <div class="quickview-card-wrap">
+      <button class="quickview-close-btn" id="quickviewCloseBtn" aria-label="Close Quick View">✕</button>
+      
+      <div class="quickview-media-col">
+        <img src="" alt="" id="qvImg" class="quickview-main-img">
+      </div>
+
+      <div class="quickview-info-col">
+        <span class="quickview-tagline">ROYAL MUGHAL HAUTE COUTURE</span>
+        <h2 class="quickview-title" id="qvTitle">The Anarkali Ensemble</h2>
+        <div class="quickview-price" id="qvPrice">₹ 3,45,000</div>
+        
+        <p class="quickview-desc" id="qvDesc">
+          Exquisite hand-tailored silhouette crafted for royal celebrations and brides.
+        </p>
+
+        <ul class="quickview-specs-list">
+          <li><span>Flared Kalis</span><strong id="qvKalis">24 Kalis (18.4m)</strong></li>
+          <li><span>Fabric Composition</span><strong id="qvFabric">Pure Mulberry Silk</strong></li>
+          <li><span>Embroidery Craft</span><strong id="qvCraft">Zardozi & Dabka</strong></li>
+          <li><span>Colorway</span><strong id="qvColor">Royal Emerald</strong></li>
+          <li><span>Atelier Crafting</span><strong>140 Hours Hand Embroidery</strong></li>
+        </ul>
+
+        <div class="quickview-actions-row" style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <button class="atelier-btn-gold-solid full-width" id="qvAddToCartBtn">
+            <span>Add to Couture Bag 🛍</span>
+          </button>
+          <button class="atelier-btn-ghost-pill full-width" id="qvReserveBtn" style="padding: 0.85rem; font-size: 0.76rem; border-color: rgba(126,200,255,0.4);">
+            <span>Reserve Bespoke Fitting →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="brand-text-block">
+          <span class="brand-name">ANARKALI</span>
+          <span class="brand-sub">ATELIER • COUTURE</span>
+        </div>
+        <p class="footer-tagline">
+          Reviving royal Mughal silhouettes for the modern era through cutting-edge 3D textile engineering and timeless Indian craftsmanship.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Atelier</h4>
+        <ul>
+          <li><a href="index.html#hero">The 3D Experience</a></li>
+          <li><a href="collection.html">All Collections</a></li>
+          <li><a href="index.html#craftsmanship">Textile Craft</a></li>
+          <li><a href="index.html#contact">Private Appointments</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Client Services</h4>
+        <ul>
+          <li><a href="index.html#contact">Bespoke Couture Process</a></li>
+          <li><a href="index.html#flare-calculator">Kalidar Calculator</a></li>
+          <li><a href="index.html#contact">Care & Preservation</a></li>
+          <li><a href="index.html#contact">Global Shipping</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter-col">
+        <h4 class="footer-col-title">The Royal Dispatch</h4>
+        <p class="newsletter-sub">Receive private invitations to runway unveilings and bespoke seasonal capsule releases.</p>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to The Royal Dispatch.');">
+          <input type="email" placeholder="Your royal email..." required>
+          <button type="submit" aria-label="Subscribe to Royal Dispatch">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p class="copyright-text">© 2026 ANARKALI ATELIER. All rights reserved. Handcrafted Haute Couture.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <span>•</span>
+        <a href="#">Terms of Bespoke Service</a>
+        <span>•</span>
+        <a href="#">Heritage Authenticity</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="collection.js"></script>
+  <script type="module" src="search-overlay.js"></script>
+  <script type="module" src="cart-manager.js"></script>
+</body>
+</html>
