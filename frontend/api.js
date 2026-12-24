@@ -44,3 +44,13 @@ export async function fetchWardrobe() {
   }
   return ANARKALI_WARDROBE_DATA;
 }
+
+export async function fetchSettings() {
+  try {
+    const data = await getJson('/api/settings');
+    if (data && typeof data === 'object') return data;
+  } catch {
+    // Backend unavailable; keep static HTML content
+  }
+  return null;
+}

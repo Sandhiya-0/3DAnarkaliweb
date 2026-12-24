@@ -1,9 +1,17 @@
 /**
  * ANARKALI ATELIER — Patron Account Controller
- * Handles user authentication, register drawers, and patron dashboard view.
+ * Connected to /api/auth/* and /api/orders/mine backed by SQLite.
  */
 
 const USER_SESSION_KEY = 'anarkali_patron_session';
+const USER_TOKEN_KEY = 'anarkali_patron_token';
+
+const esc = (s) =>
+  String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 
 document.addEventListener('DOMContentLoaded', () => {
   const loginForm = document.getElementById('loginForm');
@@ -18,10 +26,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
   const accountHeading = document.getElementById('accountHeading');
 
-  // Check existing session
+  async function api(url, options = {}) {
+    const token = localStorage.getItem(USER_TOKEN_KEY) || '';
+    const headers = { ...(options.headers || {}) };
+    if (options.body) headers['Content-Type'] = 'application/json';
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(url, { ...options, headers });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }
+
+  function saveSession(token, user) {
+    localStorage.setItem(USER_TOKEN_KEY, token);
+    localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user));
+  }
+
+  function clearSession() {
+    localStorage.removeItem(USER_TOKEN_KEY);
+    localStorage.removeItem(USER_SESSION_KEY);
+  }
+
+  // Check existing session with backend
   checkSession();
 
-  // Toggle Register Drawer
   if (toggleRegisterBtn && registerFormWrap) {
     toggleRegisterBtn.addEventListener('click', () => {
       const isVisible = registerFormWrap.classList.contains('active');
@@ -31,112 +59,128 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         registerFormWrap.classList.add('active');
         toggleRegisterBtn.textContent = 'CLOSE REGISTRATION';
-        const nameInput = document.getElementById('regFullName');
-        if (nameInput) nameInput.focus();
+        document.getElementById('regFullName')?.focus();
       }
     });
   }
 
-  // Handle Login
+  // Real Login
   if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
-
-      if (!email || !password) {
-        alert('Please provide your registered patron email and password.');
-        return;
+      try {
+        const data = await api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        saveSession(data.token, data.user);
+        showToast(`Welcome back, ${data.user.name}`);
+        await renderDashboard(data.user);
+      } catch (err) {
+        showToast(err.message);
       }
-
-      // Simulate authentication
-      const user = {
-        name: email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-        email: email,
-        tier: 'Royal Patron • Diamond Circle',
-        loggedInAt: new Date().toISOString()
-      };
-
-      localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user));
-      showToast(`Welcome back, ${user.name}`);
-      renderDashboard(user);
     });
   }
 
-  // Handle Registration
+  // Real Registration
   if (registerForm) {
-    registerForm.addEventListener('submit', (e) => {
+    registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('regFullName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       const password = document.getElementById('regPassword').value;
-
-      if (!name || !email || !password) {
-        alert('Please fill out all mandatory registration fields.');
-        return;
+      const phone = document.getElementById('regPhone')?.value.trim() || '';
+      try {
+        const data = await api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({ name, email, password, phone })
+        });
+        saveSession(data.token, data.user);
+        showToast(`Royal Patronage registered for ${data.user.name}`);
+        await renderDashboard(data.user);
+      } catch (err) {
+        showToast(err.message);
       }
-
-      if (password.length < 6) {
-        alert('Your master password must contain at least 6 characters.');
-        return;
-      }
-
-      const user = {
-        name: name,
-        email: email,
-        tier: 'Bespoke Atelier Member',
-        registeredAt: new Date().toISOString()
-      };
-
-      localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user));
-      showToast(`Royal Patronage registered for ${name}`);
-      renderDashboard(user);
     });
   }
 
-  // Handle Forgot Password
   if (forgotPasswordBtn) {
     forgotPasswordBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      const email = prompt('Enter your registered patron email for secure password recovery:');
-      if (email && email.includes('@')) {
-        alert(`A private security code has been dispatched to ${email}. Please check your royal mailbox.`);
-      }
+      showToast('Please contact concierge@anarkaliatelier.com to reset your password.');
     });
   }
 
-  // Handle Logout
   if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      localStorage.removeItem(USER_SESSION_KEY);
+    logoutBtn.addEventListener('click', async () => {
+      try { await api('/api/auth/logout', { method: 'POST' }); } catch {}
+      clearSession();
       showToast('You have safely signed out of your royal patronage account.');
       showAuthForms();
     });
   }
 
-  function checkSession() {
+  async function checkSession() {
+    const token = localStorage.getItem(USER_TOKEN_KEY);
+    if (!token) {
+      showAuthForms();
+      return;
+    }
     try {
-      const raw = localStorage.getItem(USER_SESSION_KEY);
-      if (raw) {
-        const user = JSON.parse(raw);
-        renderDashboard(user);
-      } else {
-        showAuthForms();
-      }
-    } catch (e) {
+      const data = await api('/api/auth/me');
+      localStorage.setItem(USER_SESSION_KEY, JSON.stringify(data.user));
+      await renderDashboard(data.user);
+    } catch {
+      clearSession();
       showAuthForms();
     }
   }
 
-  function renderDashboard(user) {
+  async function renderOrders() {
+    const cards = userDashboardView?.querySelectorAll('.dashboard-card');
+    const ordersCard = cards?.[1];
+    if (!ordersCard) return;
+    try {
+      const { items } = await api('/api/orders/mine');
+      const body = ordersCard.querySelector('div');
+      if (!body) return;
+      if (!items.length) {
+        body.innerHTML = `
+          <p style="color:#8fa5c0; font-size:0.84rem;">You have no placed orders yet.</p>
+          <a href="collection.html" class="auth-forgot-link" style="align-self:flex-start; margin-top:0.4rem;">Explore Archive for New Commissions →</a>
+        `;
+        return;
+      }
+      body.innerHTML = items.map((o) => `
+        <div style="background: rgba(14, 27, 51, 0.6); padding: 1rem; border-radius: 8px; border: 1px solid rgba(126,200,255,0.18);">
+          <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-bottom:0.3rem;">
+            <strong style="color:#ffffff;">Order ${esc(o.id)}</strong>
+            <span style="color:#7ec8ff;">₹${Number(o.total).toLocaleString('en-IN')}</span>
+          </div>
+          <p style="color:#8fa5c0; font-size:0.76rem;">${o.items.map((i) => `${esc(i.title)} ×${i.quantity}`).join(', ')}</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.55rem; font-size:0.74rem; color:#cad7e6;">
+            <span>Status: <strong style="color:#5be0a4;">${esc(o.status)}</strong></span>
+            <span>${new Date(o.createdAt).toLocaleDateString()}</span>
+          </div>
+        </div>
+      `).join('') + `<a href="collection.html" class="auth-forgot-link" style="align-self:flex-start; margin-top:0.4rem;">Explore Archive for New Commissions →</a>`;
+    } catch {
+      // Keep default fallback markup
+    }
+  }
+
+  async function renderDashboard(user) {
     if (authSection) authSection.style.display = 'none';
     if (userDashboardView) userDashboardView.classList.add('active');
     if (patronGreeting) patronGreeting.textContent = `Welcome, ${user.name}`;
-    if (patronEmailDisplay) patronEmailDisplay.textContent = `${user.email} • ${user.tier || 'Diamond Tier'}`;
+    if (patronEmailDisplay) patronEmailDisplay.textContent = `${user.email} • ${user.tier || 'Bespoke Atelier Member'}`;
     if (accountHeading) {
       accountHeading.querySelector('.account-main-title').textContent = 'Patron Sanctuary';
       accountHeading.querySelector('.account-sub-lead').textContent = 'Private Atelier Dashboard & Bespoke Couture Archive';
     }
+    await renderOrders();
   }
 
   function showAuthForms() {
@@ -155,19 +199,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'accountToast';
-      toast.style.position = 'fixed';
-      toast.style.bottom = '2rem';
-      toast.style.right = '2rem';
-      toast.style.background = 'linear-gradient(135deg, #0e1b33, #060b14)';
-      toast.style.border = '1px solid #7ec8ff';
-      toast.style.color = '#ffffff';
-      toast.style.padding = '0.9rem 1.6rem';
-      toast.style.borderRadius = '30px';
-      toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(126,200,255,0.4)';
-      toast.style.fontFamily = 'var(--font-sans)';
-      toast.style.fontSize = '0.85rem';
-      toast.style.zIndex = '9999';
-      toast.style.transition = 'all 0.3s ease';
+      toast.style.cssText = `
+        position: fixed; bottom: 2rem; right: 2rem;
+        background: linear-gradient(135deg, #0e1b33, #060b14);
+        border: 1px solid #7ec8ff; color: #ffffff;
+        padding: 0.9rem 1.6rem; border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(126,200,255,0.4);
+        font-family: var(--font-sans); font-size: 0.85rem; z-index: 9999;
+        transition: all 0.3s ease;
+      `;
       document.body.appendChild(toast);
     }
     toast.textContent = msg;

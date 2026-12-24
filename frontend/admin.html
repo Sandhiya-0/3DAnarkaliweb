@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — Anarkali Atelier</title>
+  <meta name="theme-color" content="#060b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Sign In View -->
+  <main class="auth-shell" id="authShell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-title">ANARKALI ATELIER</span>
+        <span class="brand-sub">Admin Console</span>
+      </div>
+      <h1>Sign In</h1>
+      <p class="auth-hint">Manage the royal collection archive and Couture Salon wardrobe.</p>
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label>
+          <span>Admin Email</span>
+          <input type="email" id="loginEmail" required placeholder="admin@gmail.com" autocomplete="username">
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" required placeholder="Enter password" autocomplete="current-password">
+        </label>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn-gold" id="loginSubmitBtn">Enter Console</button>
+      </form>
+      <a href="http://127.0.0.1:3001/" class="back-link" id="authBackLink">← Return to Live Website</a>
+    </section>
+  </main>
+
+  <!-- Dashboard View -->
+  <div class="admin-app" id="adminApp" hidden>
+    <header class="admin-header">
+      <div class="header-brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <div class="brand-title">ANARKALI ATELIER</div>
+          <div class="brand-sub">Catalog Admin Console</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="admin-email" id="adminEmailLabel"></span>
+        <button type="button" class="btn-ghost" id="editCollectionBtn">Edit Collection</button>
+        <a href="http://127.0.0.1:3001/" class="btn-ghost" id="storefrontLink" target="_blank" rel="noopener">Live Website</a>
+        <button type="button" class="btn-ghost" id="logoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- Stats Strip -->
+      <section class="stats-grid" aria-label="Catalog overview">
+        <article class="stat-card">
+          <span class="stat-label">Collection Products</span>
+          <strong class="stat-value" id="statTotalProducts">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">In Stock</span>
+          <strong class="stat-value stat-ok" id="statInStock">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Out of Stock</span>
+          <strong class="stat-value stat-warn" id="statOutOfStock">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Couture Salon Gowns</span>
+          <strong class="stat-value" id="statWardrobe">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Average Price</span>
+          <strong class="stat-value" id="statAvgPrice">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Orders</span>
+          <strong class="stat-value stat-ok" id="statOrders">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Customers</span>
+          <strong class="stat-value" id="statCustomers">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Consultations</span>
+          <strong class="stat-value" id="statConsultations">—</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Subscribers</span>
+          <strong class="stat-value" id="statSubscribers">—</strong>
+        </article>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tabs-bar" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="content">Website Content &amp; Theme</button>
+        <button type="button" class="tab-btn" data-tab="products">Collection Archive</button>
+        <button type="button" class="tab-btn" data-tab="wardrobe">Couture Salon &amp; Wardrobe</button>
+        <button type="button" class="tab-btn" data-tab="orders">Orders &amp; Customers</button>
+        <button type="button" class="tab-btn" data-tab="inquiries">Inquiries &amp; Dispatch</button>
+      </nav>
+
+      <!-- Website Content & Theme Tab -->
+      <section class="tab-panel" id="contentPanel">
+        <form id="settingsForm" class="settings-form">
+          <div class="toolbar">
+            <p class="panel-note" style="margin:0;">Edit any heading, description, announcement, contact detail, or theme color on the Anarkali website. Save to update the live site immediately.</p>
+            <div class="row-actions">
+              <button type="button" class="btn-ghost" id="resetSettingsBtn">Reset Defaults</button>
+              <button type="submit" class="btn-gold" id="saveSettingsBtn">Save Website Changes</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <fieldset class="settings-card">
+              <legend>Brand &amp; Top Announcements</legend>
+              <div class="grid-2">
+                <label><span>Brand Name</span><input type="text" data-setting="brandName"></label>
+                <label><span>Brand Subtitle</span><input type="text" data-setting="brandSub"></label>
+              </div>
+              <label><span>Announcement 1</span><input type="text" data-setting="announcement1"></label>
+              <label><span>Announcement 2</span><input type="text" data-setting="announcement2"></label>
+              <label><span>Announcement 3</span><input type="text" data-setting="announcement3"></label>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Hero Banner</legend>
+              <label><span>Eyebrow</span><input type="text" data-setting="heroEyebrow"></label>
+              <div class="grid-3">
+                <label><span>Headline Row 1</span><input type="text" data-setting="heroHeadline1"></label>
+                <label><span>Headline Row 2</span><input type="text" data-setting="heroHeadline2"></label>
+                <label><span>Cursive Word</span><input type="text" data-setting="heroHeadlineAccent"></label>
+              </div>
+              <label><span>Hero Subtitle</span><textarea rows="3" data-setting="heroSubtitle"></textarea></label>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Couture Salon</legend>
+              <label><span>Salon Heading</span><input type="text" data-setting="salonTitle"></label>
+              <label><span>Salon Subtitle</span><textarea rows="2" data-setting="salonSubtitle"></textarea></label>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Theme Colors</legend>
+              <div class="color-row">
+                <label><span>Gold Accent</span><div class="color-input-pair"><input type="color" data-color-for="accentGold"><input type="text" data-setting="accentGold" placeholder="#dfbe76"></div></label>
+                <label><span>Highlight Sky</span><div class="color-input-pair"><input type="color" data-color-for="accentSky"><input type="text" data-setting="accentSky" placeholder="#7ec8ff"></div></label>
+                <label><span>Background Base</span><div class="color-input-pair"><input type="color" data-color-for="bgDarkest"><input type="text" data-setting="bgDarkest" placeholder="#060b14"></div></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Collection Archive Section</legend>
+              <label><span>Kicker</span><input type="text" data-setting="collectionKicker"></label>
+              <label><span>Title</span><input type="text" data-setting="collectionTitle"></label>
+              <label><span>Lead Text</span><textarea rows="3" data-setting="collectionLead"></textarea></label>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Flare Calculator Section</legend>
+              <label><span>Kicker</span><input type="text" data-setting="calcKicker"></label>
+              <label><span>Title</span><input type="text" data-setting="calcTitle"></label>
+              <label><span>Lead Text</span><textarea rows="3" data-setting="calcLead"></textarea></label>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Craftsmanship &amp; Our Story</legend>
+              <label><span>Kicker</span><input type="text" data-setting="craftKicker"></label>
+              <label><span>Title</span><input type="text" data-setting="craftTitle"></label>
+              <label><span>Lead Text</span><textarea rows="2" data-setting="craftLead"></textarea></label>
+              <label><span>Story Quote</span><textarea rows="3" data-setting="storyQuote"></textarea></label>
+              <div class="grid-2">
+                <label><span>Quote Author</span><input type="text" data-setting="storyAuthor"></label>
+                <label><span>Author Role</span><input type="text" data-setting="storyRole"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="settings-card">
+              <legend>Contact &amp; Footer</legend>
+              <label><span>Contact Kicker</span><input type="text" data-setting="contactKicker"></label>
+              <label><span>Contact Title</span><input type="text" data-setting="contactTitle"></label>
+              <label><span>Contact Lead</span><textarea rows="2" data-setting="contactLead"></textarea></label>
+              <div class="grid-2">
+                <label><span>Flagship Salon</span><input type="text" data-setting="contactAddress"></label>
+                <label><span>Concierge Email</span><input type="email" data-setting="contactEmail"></label>
+              </div>
+              <label><span>Footer Tagline</span><textarea rows="2" data-setting="footerTagline"></textarea></label>
+              <label><span>Copyright Line</span><input type="text" data-setting="footerCopyright"></label>
+            </fieldset>
+          </div>
+        </form>
+      </section>
+
+      <!-- Collection Products Tab -->
+      <section class="tab-panel" id="productsPanel" hidden>
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <input type="search" id="productSearch" placeholder="Search by title, color, fabric, or ID...">
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <button type="button" class="btn-gold" id="addProductBtn">+ Add Product</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ensemble</th>
+                <th>Category</th>
+                <th>Silhouette</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+          <p class="empty-note" id="productsEmpty" hidden>No ensembles match your search.</p>
+        </div>
+      </section>
+
+      <!-- Wardrobe Tab -->
+      <section class="tab-panel" id="wardrobePanel" hidden>
+        <p class="panel-note">Changes here update both the Couture Salon cards and the 3D Dressing Room instantly from SQLite.</p>
+        <div class="wardrobe-grid" id="wardrobeGrid"></div>
+      </section>
+
+      <!-- Orders & Customers Tab -->
+      <section class="tab-panel" id="ordersPanel" hidden>
+        <h3 class="section-subhead">Placed Orders</h3>
+        <div class="table-wrap" style="margin-bottom: 1.75rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+          <p class="empty-note" id="ordersEmpty" hidden>No customer orders yet.</p>
+        </div>
+
+        <h3 class="section-subhead">Registered Patrons</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Tier</th>
+                <th>Orders</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody"></tbody>
+          </table>
+          <p class="empty-note" id="customersEmpty" hidden>No registered customers yet.</p>
+        </div>
+      </section>
+
+      <!-- Inquiries & Newsletter Tab -->
+      <section class="tab-panel" id="inquiriesPanel" hidden>
+        <h3 class="section-subhead">Private Consultation Requests</h3>
+        <div class="table-wrap" style="margin-bottom: 1.75rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Couture Interest</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="col-actions">Action</th>
+              </tr>
+            </thead>
+            <tbody id="consultationsTableBody"></tbody>
+          </table>
+          <p class="empty-note" id="consultationsEmpty" hidden>No consultation requests yet.</p>
+        </div>
+
+        <h3 class="section-subhead">Newsletter Subscribers</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Subscribed</th>
+                <th class="col-actions">Action</th>
+              </tr>
+            </thead>
+            <tbody id="newsletterTableBody"></tbody>
+          </table>
+          <p class="empty-note" id="newsletterEmpty" hidden>No newsletter subscribers yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Create / Edit Modal -->
+  <dialog class="admin-dialog" id="productDialog">
+    <form method="dialog" id="productForm" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="productDialogTitle">Add Product</h2>
+        <button type="button" class="icon-close" id="closeProductDialog" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="preview-row">
+          <div class="img-manager">
+            <div class="img-preview-box" id="pImgBox">
+              <img id="pImgPreview" alt="Product preview">
+              <span class="img-placeholder" id="pImgPlaceholder">No Image</span>
+            </div>
+            <input type="file" id="pImageFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <div class="img-actions">
+              <button type="button" class="btn-sm" id="uploadProductImgBtn">Upload Image</button>
+              <button type="button" class="btn-danger-sm" id="removeProductImgBtn">Remove</button>
+            </div>
+          </div>
+          <div class="field-stack">
+            <label>
+              <span>Title *</span>
+              <input type="text" id="pTitle" required placeholder="The Noor-e-Jahan Emerald Peshwas">
+            </label>
+            <div class="grid-2">
+              <label>
+                <span>Product ID (slug)</span>
+                <input type="text" id="pId" placeholder="auto-generated-from-title">
+              </label>
+              <label>
+                <span>Category *</span>
+                <input type="text" id="pCategory" required placeholder="Kalidar, Peshwas, Anarkali...">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <label>
+            <span>Price (₹) *</span>
+            <input type="number" id="pPrice" required min="1" step="1">
+          </label>
+          <label>
+            <span>Kalis *</span>
+            <input type="number" id="pKalis" required min="4" max="120">
+          </label>
+          <label>
+            <span>Flare (Meters) *</span>
+            <input type="number" id="pFlare" required min="0.1" step="any">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Color Key *</span>
+            <input type="text" id="pColor" required placeholder="emerald, ivory, ruby...">
+          </label>
+          <label>
+            <span>Color Display Name *</span>
+            <input type="text" id="pColorName" required placeholder="Emerald Green">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Fabric *</span>
+            <input type="text" id="pFabric" required placeholder="Mulberry Silk & Organza">
+          </label>
+          <label>
+            <span>Craft *</span>
+            <input type="text" id="pCraft" required placeholder="Zardozi & Dabka">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Image Path / URL (optional)</span>
+            <input type="text" id="pImage" placeholder="Upload above or paste path / URL">
+          </label>
+          <label>
+            <span>Badge</span>
+            <input type="text" id="pBadge" placeholder="24-KALI FLARE">
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Sizes (comma-separated)</span>
+            <input type="text" id="pSizes" placeholder="XS, S, M, L, XL, Bespoke">
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="pInStock" checked>
+            <span>Available In Stock</span>
+          </label>
+        </div>
+
+        <label>
+          <span>Description *</span>
+          <textarea id="pDescription" rows="3" required></textarea>
+        </label>
+
+        <p class="form-error" id="productFormError" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-ghost" id="cancelProductBtn">Cancel</button>
+        <button type="submit" class="btn-gold" id="saveProductBtn">Save Product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Wardrobe Edit Modal -->
+  <dialog class="admin-dialog" id="wardrobeDialog">
+    <form method="dialog" id="wardrobeForm" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="wardrobeDialogTitle">Edit Wardrobe Gown</h2>
+        <button type="button" class="icon-close" id="closeWardrobeDialog" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <input type="hidden" id="wId">
+        <div class="grid-2">
+          <label>
+            <span>Title *</span>
+            <input type="text" id="wTitle" required>
+          </label>
+          <label>
+            <span>Category *</span>
+            <input type="text" id="wCategory" required>
+          </label>
+        </div>
+        <div class="grid-3">
+          <label>
+            <span>Price (Numeric ₹) *</span>
+            <input type="number" id="wPriceNum" required min="1" step="1">
+          </label>
+          <label>
+            <span>Kalis *</span>
+            <input type="number" id="wKalis" required min="4" max="120">
+          </label>
+          <label>
+            <span>Flare Text *</span>
+            <input type="text" id="wFlare" required placeholder="20.8 Meters">
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            <span>Fabric *</span>
+            <input type="text" id="wFabric" required>
+          </label>
+          <label>
+            <span>Craft *</span>
+            <input type="text" id="wCraft" required>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            <span>Color Name *</span>
+            <input type="text" id="wColorName" required>
+          </label>
+          <label>
+            <span>EMI Text</span>
+            <input type="text" id="wEmiText">
+          </label>
+        </div>
+        <label>
+          <span>Description *</span>
+          <textarea id="wDescription" rows="3" required></textarea>
+        </label>
+        <div class="grid-2">
+          <div class="img-field-card">
+            <span class="field-title">Front Image</span>
+            <div class="inline-upload">
+              <input type="text" id="wFrontTexture" placeholder="assets/realistic_dresses/...">
+              <input type="file" id="wFrontFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              <button type="button" class="btn-sm" id="uploadWardrobeFrontBtn">Upload</button>
+              <button type="button" class="btn-danger-sm" id="removeWardrobeFrontBtn">Remove</button>
+            </div>
+          </div>
+          <div class="img-field-card">
+            <span class="field-title">Back Image</span>
+            <div class="inline-upload">
+              <input type="text" id="wBackTexture" placeholder="assets/realistic_dresses/...">
+              <input type="file" id="wBackFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+              <button type="button" class="btn-sm" id="uploadWardrobeBackBtn">Upload</button>
+              <button type="button" class="btn-danger-sm" id="removeWardrobeBackBtn">Remove</button>
+            </div>
+          </div>
+        </div>
+        <p class="form-error" id="wardrobeFormError" role="alert" hidden></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-ghost" id="cancelWardrobeBtn">Cancel</button>
+        <button type="submit" class="btn-gold">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

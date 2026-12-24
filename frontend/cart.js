@@ -3,7 +3,7 @@
  * Synchronized with cart-manager.js for real-time quantity, price calculations, and checkout.
  */
 
-import { getCart, removeFromCart, updateQuantity, getCartTotal } from './cart-manager.js';
+import { getCart, removeFromCart, updateQuantity, getCartTotal, clearCart } from './cart-manager.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const cartItemsList = document.getElementById('cartItemsList');
@@ -146,22 +146,91 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Handle Checkout Click
+  // Handle Checkout Click with real backend order modal
   if (proceedCheckoutBtn) {
     proceedCheckoutBtn.addEventListener('click', () => {
       const cart = getCart();
       if (cart.length === 0) return;
 
-      const userSession = localStorage.getItem('anarkali_patron_session');
-      if (!userSession) {
-        const proceed = confirm('Would you like to sign in to your Royal Patron Account to record measurements and earn diamond patronage perks? Click OK for Account or Cancel to checkout as Guest.');
-        if (proceed) {
-          window.location.href = 'account.html';
-          return;
-        }
+      let dlg = document.getElementById('checkoutDialog');
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.id = 'checkoutDialog';
+        dlg.style.cssText = `
+          margin:auto; width:min(480px,94vw); background:#091529; color:#f6f2e8;
+          border:1px solid rgba(223,190,118,0.5); border-radius:16px; padding:1.6rem;
+          box-shadow:0 24px 60px rgba(0,0,0,0.85); font-family:var(--font-sans);
+        `;
+        dlg.innerHTML = `
+          <form id="checkoutForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <h2 style="font-family:var(--font-serif); color:#dfbe76; font-size:1.4rem; margin-bottom:0.2rem;">Complete Royal Order</h2>
+            <p style="font-size:0.82rem; color:#9fb2c9; margin-bottom:0.25rem;">Enter your concierge contact details to record this bespoke order.</p>
+            <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.78rem; color:#cad7e6;">
+              Full Name *
+              <input id="coName" required style="padding:0.65rem; border-radius:8px; border:1px solid rgba(202,215,230,0.2); background:#050b16; color:#fff;">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.78rem; color:#cad7e6;">
+              Email *
+              <input id="coEmail" type="email" required style="padding:0.65rem; border-radius:8px; border:1px solid rgba(202,215,230,0.2); background:#050b16; color:#fff;">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.78rem; color:#cad7e6;">
+              Phone
+              <input id="coPhone" type="tel" style="padding:0.65rem; border-radius:8px; border:1px solid rgba(202,215,230,0.2); background:#050b16; color:#fff;">
+            </label>
+            <label style="display:flex; flex-direction:column; gap:0.3rem; font-size:0.78rem; color:#cad7e6;">
+              Delivery Address
+              <textarea id="coAddress" rows="2" style="padding:0.65rem; border-radius:8px; border:1px solid rgba(202,215,230,0.2); background:#050b16; color:#fff;"></textarea>
+            </label>
+            <p id="coError" style="color:#f27c85; font-size:0.8rem; display:none;"></p>
+            <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:0.4rem;">
+              <button type="button" id="coCancel" style="padding:0.6rem 1.1rem; border-radius:24px; border:1px solid rgba(223,190,118,0.45); background:transparent; color:#f5e4be; cursor:pointer;">Cancel</button>
+              <button type="submit" id="coSubmit" style="padding:0.6rem 1.35rem; border-radius:24px; border:none; background:linear-gradient(135deg,#f0d797,#c89f4e); color:#081020; font-weight:600; cursor:pointer;">Place Order</button>
+            </div>
+          </form>
+        `;
+        document.body.appendChild(dlg);
+        dlg.querySelector('#coCancel').addEventListener('click', () => dlg.close());
+        dlg.querySelector('#checkoutForm').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const errEl = dlg.querySelector('#coError');
+          errEl.style.display = 'none';
+          const token = localStorage.getItem('anarkali_patron_token') || '';
+          const headers = { 'Content-Type': 'application/json' };
+          if (token) headers.Authorization = `Bearer ${token}`;
+          try {
+            const res = await fetch('/api/orders', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                customerName: dlg.querySelector('#coName').value.trim(),
+                customerEmail: dlg.querySelector('#coEmail').value.trim(),
+                customerPhone: dlg.querySelector('#coPhone').value.trim(),
+                shippingAddress: dlg.querySelector('#coAddress').value.trim(),
+                items: getCart().map((i) => ({ id: i.id, title: i.title, size: i.size, quantity: i.quantity, price: i.price, image: i.image }))
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Could not place order.');
+            clearCart();
+            renderCart();
+            dlg.close();
+            alert(`✨ Royal Order Placed!\n\nOrder ID: ${data.id}\nTotal: ₹${Number(data.total).toLocaleString('en-IN')}\n\nOur concierge will contact you shortly for your bespoke fitting.`);
+          } catch (err) {
+            errEl.textContent = err.message;
+            errEl.style.display = 'block';
+          }
+        });
       }
 
-      alert('✨ Royal Order Placed!\n\nYour bespoke commission has been assigned to our master couturier. Our concierge will contact you within 2 business hours for precision virtual drape fitting.');
+      try {
+        const user = JSON.parse(localStorage.getItem('anarkali_patron_session') || 'null');
+        if (user) {
+          dlg.querySelector('#coName').value = user.name || '';
+          dlg.querySelector('#coEmail').value = user.email || '';
+          dlg.querySelector('#coPhone').value = user.phone || '';
+        }
+      } catch {}
+      dlg.showModal();
     });
   }
 

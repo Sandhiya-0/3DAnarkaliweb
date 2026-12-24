@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "server": "node backend/index.js",
+    "admin": "node backend/admin-server.js",
     "start": "node backend/index.js"
   },
   "devDependencies": {

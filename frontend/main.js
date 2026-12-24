@@ -1041,21 +1041,57 @@ function initAtelier() {
   });
 
   // -------------------------------------------------------------------------
-  // 9. Consultation Form & Newsletter
+  // 9. Consultation Form & Newsletter (persisted to SQLite backend)
   // -------------------------------------------------------------------------
-  consultationForm?.addEventListener('submit', (e) => {
+  consultationForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('clientName')?.value || 'Esteemed Guest';
-    if (formStatus) {
-      formStatus.innerHTML = `<span class="form-status success">✦ Thank you, ${name}. Your private couture consultation request has been received. Our senior stylist will connect with you within 24 hours.</span>`;
+    const name = document.getElementById('clientName')?.value.trim() || '';
+    const email = document.getElementById('clientEmail')?.value.trim() || '';
+    const serviceInterest = document.getElementById('serviceInterest')?.value || 'sapphire-anarkali';
+    try {
+      const res = await fetch('/api/consultations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, serviceInterest })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not submit request.');
+      if (formStatus) {
+        formStatus.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'form-status success';
+        span.textContent = `✦ Thank you, ${name || 'Esteemed Guest'}. Your private couture consultation request has been received. Our senior stylist will connect with you within 24 hours.`;
+        formStatus.appendChild(span);
+      }
+      consultationForm.reset();
+    } catch (err) {
+      if (formStatus) {
+        formStatus.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'form-status error';
+        span.textContent = err.message;
+        formStatus.appendChild(span);
+      }
     }
-    consultationForm.reset();
   });
 
-  newsletterForm?.addEventListener('submit', (e) => {
+  newsletterForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    alert('Welcome to The Royal Dispatch. You have been added to our private salon guestlist.');
-    newsletterForm.reset();
+    const input = newsletterForm.querySelector('input[type="email"]');
+    const email = input?.value.trim() || '';
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not subscribe.');
+      alert('Welcome to The Royal Dispatch. You have been added to our private salon guestlist.');
+      newsletterForm.reset();
+    } catch (err) {
+      alert(err.message);
+    }
   });
 
   // -------------------------------------------------------------------------

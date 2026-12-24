@@ -98,6 +98,10 @@ export function updateQuantity(id, size, change) {
   }
 }
 
+export function clearCart() {
+  saveCart([]);
+}
+
 export function getCartTotal() {
   const cart = getCart();
   return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
