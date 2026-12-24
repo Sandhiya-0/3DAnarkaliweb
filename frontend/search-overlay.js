@@ -2,10 +2,12 @@
  * ANARKALI ATELIER — Royal Live Search Overlay Controller
  * Real-time filter across 24 royal Anarkali silhouettes with thumbnail cards and instant navigation
  */
-import { ANARKALI_COLLECTION } from './anarkali-data.js';
+import { ANARKALI_COLLECTION as FALLBACK_COLLECTION } from './anarkali-data.js';
+import { fetchProducts } from './api.js';
 import { updateHeaderCartBadges } from './cart-manager.js';
 
 export function initSearchOverlay() {
+  let catalog = FALLBACK_COLLECTION;
   // Check if search modal already exists; if not, inject it
   let modal = document.getElementById('searchModalOverlay');
   if (!modal) {
@@ -61,7 +63,7 @@ export function initSearchOverlay() {
 
   function renderResults(query = '') {
     const q = query.trim().toLowerCase();
-    const matches = ANARKALI_COLLECTION.filter(item => {
+    const matches = catalog.filter(item => {
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -77,7 +79,7 @@ export function initSearchOverlay() {
 
     resultsStats.innerHTML = q
       ? `<span>Found <strong>${matches.length}</strong> matching royal ${matches.length === 1 ? 'ensemble' : 'ensembles'} for "<em>${query}</em>"</span>`
-      : `<span>Showing all <strong>24</strong> bespoke Anarkali silhouettes</span>`;
+      : `<span>Showing all <strong>${catalog.length}</strong> bespoke Anarkali silhouettes</span>`;
 
     if (matches.length === 0) {
       resultsGrid.innerHTML = `
@@ -168,6 +170,14 @@ export function initSearchOverlay() {
 
   // Update header cart badges on init
   updateHeaderCartBadges();
+
+  // Load live catalog from backend API (falls back to bundled data offline)
+  fetchProducts().then(items => {
+    catalog = items;
+    if (modal.classList.contains('active')) {
+      renderResults(searchInput?.value || '');
+    }
+  });
 }
 
 // Auto initialize on DOM ready

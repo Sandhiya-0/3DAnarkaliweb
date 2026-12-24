@@ -7,6 +7,7 @@
  */
 
 import { VirtualWardrobe3D, ANARKALI_WARDROBE_DATA } from './virtual-wardrobe-3d.js';
+import { fetchWardrobe } from './api.js';
 import { initCoutureShowroom } from './couture-showroom.js';
 import { gsap } from 'gsap';
 import { addToCart } from './cart-manager.js';
@@ -297,6 +298,7 @@ function initAtelier() {
   // 3. Three.js 3D Virtual Wardrobe Engine Initialization
   // -------------------------------------------------------------------------
   let wardrobe3d = null;
+  let wardrobeData = ANARKALI_WARDROBE_DATA;
   let isCurtainOpen = false;
   let isCurtainManualOpen = false;
   let currentActiveDressId = 'pink';
@@ -327,8 +329,8 @@ function initAtelier() {
       black: '#1f2937'
     };
 
-    Object.keys(ANARKALI_WARDROBE_DATA).forEach((key) => {
-      const data = ANARKALI_WARDROBE_DATA[key];
+    Object.keys(wardrobeData).forEach((key) => {
+      const data = wardrobeData[key];
       const btn = document.createElement('button');
       btn.className = `swatch-btn ${key === currentActiveDressId ? 'active' : ''}`;
       btn.style.backgroundColor = colorHexMap[key] || '#dfbe76';
@@ -385,7 +387,7 @@ function initAtelier() {
 
   function selectDress(dressId) {
     currentActiveDressId = dressId;
-    const data = ANARKALI_WARDROBE_DATA[dressId];
+    const data = wardrobeData[dressId];
     if (!data) return;
 
     if (wardrobe3d) {
@@ -404,7 +406,18 @@ function initAtelier() {
     });
   }
 
-  initCoutureShowroom(virtualWardrobeRoom, ANARKALI_WARDROBE_DATA, selectDress);
+  let showroomInitialized = false;
+  fetchWardrobe().then((data) => {
+    wardrobeData = data;
+    if (!showroomInitialized) {
+      showroomInitialized = true;
+      initCoutureShowroom(virtualWardrobeRoom, wardrobeData, selectDress);
+    }
+    populateHudSwatches();
+    if (wardrobeData[currentActiveDressId]) {
+      updateHud(wardrobeData[currentActiveDressId]);
+    }
+  });
 
   // -------------------------------------------------------------------------
   // 4. Velvet Curtain Unveiling & Dressing Room Revealed
@@ -643,7 +656,7 @@ function initAtelier() {
       e.preventDefault();
       e.stopPropagation();
     }
-    const data = ANARKALI_WARDROBE_DATA[currentActiveDressId];
+    const data = wardrobeData[currentActiveDressId];
     if (!data) return;
 
     addToCart({
